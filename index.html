@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHEN CHUAN HAN | Visual Communication Designer</title>
+    
+    <!-- 引入字體：繁體中文選用 Noto Sans TC，大標題選用具有設計感的 Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --text-light: #f5f5f5;
+            --accent: #a1a1a1;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            scroll-behavior: smooth;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* --- 動效設計 --- */
+
+        /* 初始載入淡入 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 作品卡片滑入邏輯 */
+        .slide-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .slide-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero 背景圖遮罩 */
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.9) 100%);
+        }
+
+        /* 滑鼠捲動提示動畫 */
+        @keyframes scroll-dot {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(15px); opacity: 0; }
+        }
+        .scroll-indicator {
+            width: 24px;
+            height: 40px;
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            position: relative;
+        }
+        .scroll-indicator::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            margin-left: -2px;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: scroll-dot 2s infinite;
+        }
+
+        /* 圖片 Hover 放大效果 */
+        .img-container {
+            overflow: hidden;
+        }
+        .img-container img {
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .img-container:hover img {
+            transform: scale(1.08);
+        }
+
+        /* 微交互：連結底線 */
+        .link-hover {
+            position: relative;
+            display: inline-block;
+        }
+        .link-hover::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        .link-hover:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav class="fixed w-full z-50 px-8 py-6 flex justify-between items-center mix-blend-difference">
+        <div class="serif text-2xl font-bold tracking-widest text-white">C.C.H</div>
+        <div class="hidden md:flex space-x-12 text-xs tracking-[0.3em] uppercase text-white">
+            <a href="#about" class="link-hover">About</a>
+            <a href="#works" class="link-hover">Works</a>
+            <a href="#contact" class="link-hover">Contact</a>
+        </div>
+    </nav>
+
+    <!-- 【第一部分：首頁 Hero Section】 -->
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <!-- 👇 這裡替換成你的背景圖（台南400作品），目前設定為滿版顯示 👇 -->
+        <div class="absolute inset-0 z-0">
+            <img src="台南400.jpg" alt="Hero Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 fade-in active">
+            <!-- 👇 你的名字 👇 -->
+            <h1 class="serif text-5xl md:text-8xl tracking-[0.2em] mb-4">CHEN CHUAN HAN</h1>
+            <!-- 👇 副標題 👇 -->
+            <p class="text-sm md:text-lg tracking-[0.5em] text-gray-400 uppercase mb-8">Visual Communication Designer</p>
+            <!-- 👇 簡介 👇 -->
+            <p class="text-gray-300 font-light tracking-widest italic">用設計記錄觀察，用影像留下情緒。</p>
+        </div>
+
+        <!-- 滑鼠捲動提示 -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 fade-in active" style="transition-delay: 0.5s;">
+            <span class="text-[10px] tracking-[0.4em] uppercase text-gray-500">Scroll</span>
+            <div class="scroll-indicator"></div>
+        </div>
+    </section>
+
+    <!-- 【第二部分：About Me】 -->
+    <section id="about" class="py-32 px-8 md:px-24 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-4 slide-up">
+                <h2 class="text-3xl md:text-4xl font-light border-l-4 border-white pl-6">關於我</h2>
+            </div>
+            <div class="md:col-span-8 slide-up" style="transition-delay: 0.2s;">
+                <!-- 👇 關於我內容 👇 -->
+                <p class="text-lg md:text-xl text-gray-400 leading-relaxed font-light">
+                    我是崑山科技大學視覺傳達設計系學生，喜歡透過平面設計探索文化、情緒與視覺敘事的可能性。作品常以文化議題、情緒表達與視覺衝擊作為創作核心，希望透過設計建立人與內容之間更深的連結。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 【第三部分：Works 作品展示】 -->
+    <section id="works" class="py-24 px-8 md:px-12 bg-[#0f0f0f]">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-16 slide-up">
+                <h2 class="serif text-5xl italic">Selected Works</h2>
+                <span class="text-gray-600 tracking-tighter">2023 — 2024</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-24">
+                
+                <!-- 作品 01：台南400 -->
+                <div class="slide-up">
+                    <div class="img-container aspect-[3/4] bg-neutral-900 mb-6">
+                        <!-- 👇 這裡替換成台南400的作品預覽圖 👇 -->
+                        <img src="台南400.jpg" alt="台南400" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">海報設計</p>
+                    <h3 class="text-2xl mb-4 font-medium">台南400</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed font-light">
+                        利用撕裂、拼貼與復古元素重構台南四百年的文化記憶，透過視覺層層呈現不同時代的交錯與傳承。
+                    </p>
+                </div>
+
+                <!-- 作品 02：蛇卦 -->
+                <div class="slide-up" style="transition-delay: 0.2s;">
+                    <div class="img-container aspect-[3/4] bg-neutral-900 mb-6">
+                        <!-- 👇 這裡替換成蛇卦的作品預覽圖（建議轉為 JPG/PNG） 👇 -->
+                        <img src="蛇卦.jpg" alt="蛇卦" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">新年主視覺設計</p>
+                    <h3 class="text-2xl mb-4 font-medium">蛇卦</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed font-light">
+                        將蛇年意象轉化為幾何圖騰，融合節慶文化與現代設計語言。
+                    </p>
+                </div>
+
+                <!-- 作品 03：絢啟 -->
+                <div class="slide-up" style="transition-delay: 0.4s;">
+                    <div class="img-container aspect-[3/4] bg-neutral-900 mb-6">
+                        <!-- 👇 這裡替換成絢啟的作品預覽圖（建議轉為 JPG/PNG） 👇 -->
+                        <img src="絢啟.jpg" alt="絢啟" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">展覽海報設計</p>
+                    <h3 class="text-2xl mb-4 font-medium">絢啟</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed font-light">
+                        以色彩與字體構成展覽主視覺，傳達創作能量與個人風格。
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 【第四部分：Contact】 -->
+    <section id="contact" class="py-48 px-8 text-center">
+        <div class="fade-in">
+            <h4 class="serif text-4xl md:text-6xl mb-16 italic">Get in touch.</h4>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-24 text-lg tracking-widest">
+                <!-- 👇 替換為你的 Instagram 連結 👇 -->
+                <a href="https://instagram.com/你的帳號" target="_blank" class="link-hover">INSTAGRAM</a>
+                <!-- 👇 替換為你的 Email 👇 -->
+                <a href="mailto:your-email@example.com" class="link-hover">EMAIL</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center border-t border-neutral-900">
+        <p class="text-[10px] uppercase tracking-[0.5em] text-gray-600">
+            © 2024 CHEN CHUAN HAN. ALL RIGHTS RESERVED.
+        </p>
+    </footer>
+
+    <!-- JavaScript：處理滾動動畫觸發 -->
+    <script>
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // 監控所有需要動態效果的區塊
+        document.querySelectorAll('.fade-in, .slide-up').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
